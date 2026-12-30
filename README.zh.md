@@ -28,7 +28,7 @@
 
 ## 截图
 
-![Arietta 启动白银之城](./screenshot.jpg)
+![Arietta 启动白银之城](./src/images/screenshot.jpg)
 
 ## 赞助
 

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Arietta.PluginApi;
@@ -20,5 +21,16 @@ public sealed class SilverPalacePlugin : IPackPlugin, IPackManifestProvider
     public Task<string> InvokeAsync(string method, string paramsJson, CancellationToken ct)
         => CSharpProvider.InvokeAsync(method, paramsJson, ct);
 
+    public Task InvokeStreamAsync(string method, string paramsJson, CancellationToken ct, Action<string> onLine)
+        => method == "repair-run"
+            ? UpdateMethods.InvokeRepairStreamAsync(method, paramsJson, ct, onLine)
+            : UpdateMethods.InvokeUpdateStreamAsync(method, paramsJson, ct, onLine);
+
     public IReadOnlyDictionary<string, string> PageTypeNames => new Dictionary<string, string>();
+
+    public string? ResolveContentPage(string panelId) => panelId switch
+    {
+        "gacha" => typeof(GachaUi.GachaPage).FullName!,
+        _ => null,
+    };
 }

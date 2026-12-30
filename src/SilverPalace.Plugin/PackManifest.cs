@@ -29,7 +29,7 @@ internal static class PackManifest
                 Panorama = "assets/launcher/silver-palace/background.webp",
                 PreferProviderPoster = false,
 
-                ShowTopLeftLogo = false,
+                ShowTopLeftLogo = true,
                 ShowCardLogo = true,
                 ShowCardsLogo = true,
             },
@@ -57,6 +57,12 @@ internal static class PackManifest
             UseProvider = true,
             ProviderMethod = "launch",
         },
+
+        UpdateProvider = new PackProviderDraft
+        {
+            Command = "bin/update-provider.exe",
+            Protocol = 1,
+        },
         ExeNames = ["SilverPalaceClient.exe", "SilverPalaceClient-Win64-Shipping.exe"],
         MarkerDirs = ["Silver Palace", "SilverPalaceGamesGlobal", "SilverPalaceGames"],
 
@@ -65,8 +71,8 @@ internal static class PackManifest
             Launch = true,
             Gacha = true,
             Settings = false,
-            Update = false,
-            Accounts = false,
+            Update = true,
+            Accounts = true,
             Community = false,
             DataStore = true,
 

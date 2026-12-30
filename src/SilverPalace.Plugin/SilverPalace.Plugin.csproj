@@ -13,6 +13,8 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AriettaRepo Condition="'$(AriettaRepo)' == ''">..\..\..\..\Arietta</AriettaRepo>
     <EnableDefaultPageItems>true</EnableDefaultPageItems>
+
+    <AppxGeneratePriEnabled>false</AppxGeneratePriEnabled>
     <NoWarn>$(NoWarn);MVVMTK0050</NoWarn>
   </PropertyGroup>
 
@@ -20,6 +22,7 @@
     <ProjectReference Include="..\PackCore\PackCore.csproj" />
     <ProjectReference Include="..\Gacha\Gacha.csproj" />
     <ProjectReference Include="..\Launcher\Launcher.csproj" />
+    <ProjectReference Include="..\Update\Update.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -27,6 +30,11 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.8249" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="GachaUi\GachaView.xaml" />
+    <Page Remove="GachaUi\GachaView.xaml" />
   </ItemGroup>
 
   <ItemGroup>

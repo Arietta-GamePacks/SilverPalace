@@ -16,7 +16,19 @@ internal static class CSharpProvider
     {
         "ping",
         "launch",
+        "accounts",
+        "account-save",
+        "account-switch",
         "notice",
+        "gacha-model",
+        "gacha-export",
+        "gacha-import",
+        "gacha-url",
+        "update",
+
+        "update-run",
+        "predownload-run",
+        "repair-run",
     };
 
     internal static IReadOnlySet<string> HandledMethods => OwnedMethods;
@@ -40,7 +52,15 @@ internal static class CSharpProvider
             {
                 "ping" => Ping(),
                 "launch" => await Launch(p, ct).ConfigureAwait(false),
+                "accounts" => Accounts(p),
+                "account-save" => SaveAccount(p),
+                "account-switch" => SwitchAccount(p),
                 "notice" => await NoticeMethods.Notice(p, ct).ConfigureAwait(false),
+                "gacha-model" => await GachaProviderMethods.GachaModel(p, ct).ConfigureAwait(false),
+                "gacha-export" => await GachaProviderMethods.GachaExport(p, ct).ConfigureAwait(false),
+                "gacha-import" => await GachaProviderMethods.GachaImport(p, ct).ConfigureAwait(false),
+                "gacha-url" => await GachaProviderMethods.GachaUrl(p, ct).ConfigureAwait(false),
+                "update" => await UpdateMethods.Update(p, ct).ConfigureAwait(false),
                 _ => null,
             };
             if (result is null)
@@ -64,14 +84,43 @@ internal static class CSharpProvider
         pack = PackId,
         protocol = 1,
         version = PackVersion,
-        capabilities = new[] { "launch", "notice" },
-    };
+        capabilities = new[] { "launch", "accounts", "account-save", "account-switch", "notice",
+            "gacha-model", "gacha-export", "gacha-import", "gacha-url", "update" },    };
+
+    private static string Param(JsonObject p, params string[] keys)
+    {
+        foreach (string key in keys)
+        {
+            if (p[key] is JsonNode node && node.GetValueKind() == JsonValueKind.String)
+            {
+                string value = node.GetValue<string>()?.Trim() ?? "";
+                if (value.Length > 0) return value;
+            }
+        }
+        return "";
+    }
+
+    private static object Accounts(JsonObject p)
+        => GameAccountStore.List(Param(p, "server"), Param(p, "ui_lang"), Param(p, "game_root"));
+
+    private static object SaveAccount(JsonObject p)
+        => GameAccountStore.Save(Param(p, "server"), Param(p, "ui_lang"), Param(p, "game_root"));
+
+    private static object SwitchAccount(JsonObject p)
+    {
+        string id = Param(p, "account", "id");
+        if (id.Length == 0)
+            throw new ProviderFailure(ProviderFailure.InvalidRequest,
+                PackLang.Text(Param(p, "ui_lang"), "provider.error.accountNotFound"));
+        return GameAccountStore.Switch(Param(p, "server"), id, Param(p, "ui_lang"), Param(p, "game_root"));
+    }
 
     private static async Task<object> Launch(JsonObject p, CancellationToken ct)
     {
         string gameRoot = p["game_root"]?.GetValue<string>() ?? "";
         string server = p["server"]?.GetValue<string>() ?? "CN";
         string lang = p["ui_lang"]?.GetValue<string?>();
+        GameAccountStore.RememberRoot(server, gameRoot);
 
         string env = server.Equals("GL", StringComparison.OrdinalIgnoreCase)
             ? QuickLaunch.EnvGlobal

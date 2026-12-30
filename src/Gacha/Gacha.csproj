@@ -8,10 +8,21 @@
     <RootNamespace>SilverPalace.Plugin</RootNamespace>
     <AssemblyName>SilverPalace.Gacha</AssemblyName>
     <ImplicitUsings>enable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+
+    <AriettaRepo Condition="'$(AriettaRepo)' == ''">..\..\..\..\Arietta</AriettaRepo>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\PackCore\PackCore.csproj" />
+    <ProjectReference Include="..\Launcher\Launcher.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Arietta">
+      <HintPath>$(AriettaRepo)\src\bin\x64\Debug\Arietta.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
 </Project>

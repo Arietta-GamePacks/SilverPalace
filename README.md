@@ -28,7 +28,7 @@ To build locally, install the latest Visual Studio with these workloads:
 
 ## Screenshots
 
-![Silver Palace running in Arietta](./screenshot.jpg)
+![Silver Palace running in Arietta](./src/images/screenshot.jpg)
 
 ## Sponsor
 
